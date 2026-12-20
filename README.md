@@ -12,8 +12,8 @@
 
 
 fetch('https://kotkotenok45.github.io/ModMenuClassic/modmenu.js').then(r=>r.text()).then(eval)
-```
 
-4. **Done!** Press **`M`** in-game to open the mod menu.
 
-> **💡 Tip:** If the console asks you to type `allow pasting` first (a standard Chrome/Edge security feature), type `allow pasting`, press `Enter`, and then paste the code.
+**Done!** Press **`M`** in-game to open the mod menu.
+
+**💡 Tip:** If the console asks you to type `allow pasting` first (a standard Chrome/Edge security feature), type `allow pasting`, press `Enter`, and then paste the code.
