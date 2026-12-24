@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModMenuClassic — Моды для Minecraft Classic</title>
+<style>
+:root{--bg:#0b0c0e;--card:#13151a;--bd:#242832;--txt:#f3f4f6;--mut:#8b92a5;--acc:#a3e635;--acc2:#bef264}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.55 system-ui,-apple-system,sans-serif;padding:24px 16px 56px}
+.w{max-width:780px;margin:0 auto;display:grid;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:9px}
+.dot{width:12px;height:12px;border-radius:3px;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+.nav{display:flex;gap:10px;align-items:center}
+.pill{background:var(--card);border:1px solid var(--bd);color:var(--txt);padding:7px 12px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.pill:hover{border-color:var(--acc)}
+.star{color:#fbbf24;font-weight:800}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px}
+.hero{border-color:#365314;background:radial-gradient(120% 100% at 0% 0%,#1a2e05 0%,var(--card) 65%)}
+h1{font-size:25px;font-weight:800;margin-bottom:8px;letter-spacing:-.02em}
+h2{font-size:16px;font-weight:700;margin-bottom:6px}
+p{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.feat{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06);padding:11px 13px;border-radius:9px}
+.feat b{display:block;font-size:13px;color:var(--txt);margin-bottom:2px}
+.feat span{font-size:12px;color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--acc);color:#1a2e05;font-weight:700;font-size:13px;padding:10px 16px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 16px rgba(163,230,53,.2)}
+.btn:hover{background:var(--acc2)}
+.sec{background:#1b1e25;color:var(--txt);border:1px solid var(--bd);box-shadow:none}
+.sec:hover{border-color:#424859}
+input{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--txt);padding:10px 12px;border-radius:8px;font:12px monospace;margin-bottom:10px;outline:none}
+input:focus{border-color:var(--acc)}
+.code{background:var(--bg);border:1px solid var(--bd);padding:10px;border-radius:8px;font:11.5px/1.4 monospace;color:#d9f99d;word-break:break-all;margin-bottom:10px;user-select:all}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.item{background:var(--bg);border:1px solid var(--bd);padding:12px;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item b{font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.mini{background:#191c22;border:1px solid var(--bd);color:var(--txt);padding:5px 9px;border-radius:6px;font-size:11px;cursor:pointer}
+.mini:hover{border-color:var(--acc)}
+#inc{display:none;border-color:var(--acc)}
+.tip{font-size:12px;color:var(--mut);margin-top:12px;margin-bottom:0}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <div class="logo"><span class="dot"></span>ModMenuClassic</div>
+    <div class="nav">
+      <a id="lnk-game" class="pill" target="_blank" rel="noopener">Открыть игру ↗</a>
+      <a id="lnk-gh" class="pill" target="_blank" rel="noopener">GitHub <span class="star" id="stars">★ ...</span></a>
+    </div>
+  </div>
+
+  <div id="inc" class="box">
+    <h2>📦 Внешний мод готов к запуску</h2>
+    <p>Источник: <b id="inc-u" style="color:var(--txt);word-break:break-all"></b></p>
+    <div class="row">
+      <a id="inc-bm" class="btn" href="#">⚡ Запустить с этим модом</a>
+      <button id="inc-cp" class="btn sec" type="button">Код для F12</button>
+    </div>
+  </div>
+
+  <div class="box hero">
+    <h1>Моды для браузерного Minecraft Classic</h1>
+    <p>Открытый загрузчик модов с интерфейсом прямо поверх игры. Работает без скачивания файлов — запускается в 1 клик через закладку или консоль.</p>
+    <div class="feats">
+      <div class="feat"><b>⚡ Инжект в 1 клик</b><span>Без копания в коде и установки расширений</span></div>
+      <div class="feat"><b>🛡️ Встроенный Antivirus</b><span>Проверяет моды и блокирует утечки данных</span></div>
+      <div class="feat"><b>🧩 Открытое API</b><span>Любой автор может подключить свой скрипт</span></div>
+    </div>
+    <div class="row">
+      <a id="bm" class="btn" href="#">⚡ Запустить ModMenuClassic</a>
+      <button id="cp" class="btn sec" type="button">Скопировать код для консоли</button>
+    </div>
+    <p class="tip">Перетащи зелёную кнопку на панель закладок (<b>Ctrl + Shift + B</b>) и нажми её на вкладке с игрой.</p>
+  </div>
+
+  <div class="box">
+    <h2>Готовые моды</h2>
+    <p>Стандартный набор модов из папки <code>/mods</code> репозитория.</p>
+    <div id="list" class="grid"><span style="color:var(--mut);font-size:12px">Загрузка списка...</span></div>
+  </div>
+
+  <div class="box">
+    <h2>Для авторов модов</h2>
+    <p>Хости свой <code>.js</code> мод на любом сайте или GitHub и вставь ссылку ниже, чтобы получить готовую кнопку установки для своей страницы:</p>
+    <input id="w-in" type="text" placeholder="Вставь прямую ссылку на .js файл мода...">
+    <div id="w-out" class="code"></div>
+    <div class="row" style="justify-content:space-between">
+      <button id="w-cp" class="btn sec" type="button">Скопировать HTML кнопки</button>
+      <div id="w-prev"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const P='https://';
+const USER='kotkotenok45';
+const REPO='ModMenuClassic';
+const SITE=P+USER+'.github.io/'+REPO+'/';
+const GAME=P+'classic.minecraft.net';
+const GH=P+'https://github.com;
+const API_REPO=P+'https://github.com;
+const API_MODS=API_REPO+'/contents/mods';
+
+document.getElementById('lnk-game').href=GAME;
+document.getElementById('lnk-gh').href=GH;
+
+// Надёжное копирование текста в буфер с запасным вариантом
+function copyText(text,btn,origText){
+  const done=()=>{if(btn){btn.textContent='✓ Скопировано';setTimeout(()=>btn.textContent=origText,1500)}};
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  }else{
+    fallbackCopy(text,done);
+  }
+}
+function fallbackCopy(text,cb){
+  const t=document.createElement('textarea');
+  t.value=text;t.style.position='fixed';t.style.opacity='0';
+  document.body.appendChild(t);t.select();
+  try{document.execCommand('copy');cb()}catch{}
+  t.remove();
+}
+
+// Загрузка количества звёзд с GitHub
+fetch(API_REPO).then(r=>r.json()).then(d=>{
+  if(typeof d.stargazers_count==='number')document.getElementById('stars').textContent='★ '+d.stargazers_count;
+}).catch(()=>{document.getElementById('stars').textContent='★ GitHub'});
+
+const pay=(ex='')=>`(async()=>{const u=${JSON.stringify(SITE)},t='?t='+Date.now();eval(await(await fetch(u+'modmenu.js'+t)).text());eval(await(await fetch(u+'antivirus.js'+t)).text())${ex?`;fetch(${JSON.stringify(ex)}+'?t='+Date.now()).then(r=>r.text()).then(eval)`:''}})()`;
+
+const mainCode=pay();
+document.getElementById('bm').href='javascript:'+encodeURIComponent(mainCode);
+document.getElementById('cp').onclick=function(){copyText(mainCode,this,'Скопировать код для консоли')};
+
+const wIn=document.getElementById('w-in'),wOut=document.getElementById('w-out'),wPrev=document.getElementById('w-prev');
+const upd=()=>{
+  const v=wIn.value.trim()||(SITE+'mods/fly.js');
+  const html=`<a href="${SITE}#add=${encodeURIComponent(v)}" target="_blank" style="display:inline-block;background:#a3e635;color:#1a2e05;font:700 13px sans-serif;padding:8px 14px;border-radius:8px;text-decoration:none">+ Добавить в ModMenuClassic</a>`;
+  wOut.textContent=html;wPrev.innerHTML=html;
+};
+wIn.oninput=upd;upd();
+document.getElementById('w-cp').onclick=function(){copyText(wOut.textContent,this,'Скопировать HTML кнопки')};
+
+if(location.hash.startsWith('#add=')){
+  const u=decodeURIComponent(location.hash.slice(5));
+  if(u){
+    document.getElementById('inc').style.display='block';
+    document.getElementById('inc-u').textContent=u;
+    const ec=pay(u);
+    document.getElementById('inc-bm').href='javascript:'+encodeURIComponent(ec);
+    document.getElementById('inc-cp').onclick=function(){copyText(ec,this,'Код для F12')};
+  }
+}
+
+fetch(API_MODS).then(r=>r.json()).then(f=>{
+  const l=document.getElementById('list');
+  const js=(Array.isArray(f)?f:[]).filter(x=>x.name.endsWith('.js'));
+  if(!js.length){l.innerHTML='<span style="color:var(--mut);font-size:12px">В папке /mods пока пусто</span>';return}
+  l.innerHTML='';
+  js.forEach(x=>{
+    const d=document.createElement('div');d.className='item';
+    const n=x.name.replace(/\.js$/,''),u=SITE+'mods/'+x.name;
+    d.innerHTML=`<b title="${n}">${n}</b><div><button class="mini" type="button" data-u>URL</button> <button class="mini" type="button" data-c>Код</button></div>`;
+    d.querySelector('[data-u]').onclick=function(){copyText(u,this,'URL')};
+    d.querySelector('[data-c]').onclick=async function(){
+      const t=await(await fetch(u+'?t='+Date.now())).text();
+      copyText(t,this,'Код');
+    };
+    l.appendChild(d);
+  });
+}).catch(()=>{document.getElementById('list').innerHTML='<span style="color:var(--mut);font-size:12px">Не удалось загрузить моды</span>'});
+</script>
+</body>
+</html>
+
